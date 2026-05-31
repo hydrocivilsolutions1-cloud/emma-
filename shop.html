@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Books - BookHive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive
+      </a>
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link">Home</a>
+        <a href="shop.html" class="navbar-link active">Browse</a>
+        <a href="donate.html" class="navbar-link">Donate</a>
+      </div>
+      <div class="navbar-cta">
+        <a href="cart.html" class="btn btn-secondary">
+          <i class="ti ti-shopping-cart"></i> Cart (<span id="cartBadge">0</span>)
+        </a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+      <h1 style="font-size: 2rem;">Browse Books</h1>
+      <p style="opacity: 0.9;">Discover books from local sellers across Malawi</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="row" style="align-items: flex-start;">
+        <div class="col" style="flex: 0 0 280px; max-width: 280px;">
+          <div class="filters-card">
+            <div class="filter-header">
+              <h3 class="filter-title">Filters</h3>
+              <button class="filter-clear" onclick="clearFilters()">Clear All</button>
+            </div>
+
+            <div class="filter-group">
+              <span class="label">Categories</span>
+              <div id="categoryFilters" style="margin-top: 0.5rem;">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="label">Format</span>
+              <div class="radio-item">
+                <input type="radio" id="formatAll" name="format" value="" checked>
+                <label for="formatAll">All Formats</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="formatDigital" name="format" value="digital">
+                <label for="formatDigital">Digital</label>
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="formatPhysical" name="format" value="physical">
+                <label for="formatPhysical">Physical</label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="label">Price Range</span>
+              <div class="row" style="gap: 0.5rem;">
+                <div class="col">
+                  <input type="number" id="minPrice" class="input-group" placeholder="Min MK" style="width: 100%;">
+                </div>
+                <div class="col">
+                  <input type="number" id="maxPrice" class="input-group" placeholder="Max MK" style="width: 100%;">
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;" onclick="applyFilters()">Apply Filters</button>
+          </div>
+        </div>
+        <div class="col" style="flex: 1;">
+          <div class="sort-bar" style="background: var(--light-sky); padding: 1rem; border-radius: 16px; margin-bottom: 1rem;">
+            <span id="resultsCount">Showing all books</span>
+          </div>
+          <div class="book-grid" id="bookGrid">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <h4>BookHive</h4>
+          <p style="color:var(--text-muted);">Where books find their homes.</p>
+        </div>
+        <div class="col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Browse</a></li>
+            <li><a href="auth.html">Sell Books</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BookHive. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <i class="ti ti-home nav-icon"></i>
+      <span>Home</span>
+    </a>
+    <a href="shop.html" class="nav-item active">
+      <i class="ti ti-book nav-icon"></i>
+      <span>Browse</span>
+    </a>
+    <a href="cart.html" class="nav-item">
+      <i class="ti ti-shopping-cart nav-icon"></i>
+      <span>Cart</span>
+    </a>
+    <a href="dashboard.html" class="nav-item">
+      <i class="ti ti-user nav-icon"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initSupabase();
+      updateCartBadge();
+      loadShopPage();
+    });
+
+    async function loadShopPage() {
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const urlParams = new URLSearchParams(window.location.search);
+      const category = urlParams.get('category');
+
+      let query = client.from('books').select('*, categories(name)').eq('status', 'approved');
+      if (category) query = query.eq('category_id', category);
+
+      const { data: books } = await query;
+      renderShopBooks(books);
+    }
+
+    function renderShopBooks(books) {
+      const container = document.getElementById('bookGrid');
+      if (!container) return;
+
+      if (!books || books.length === 0) {
+        container.innerHTML = '<p class="text-center" style="padding: 2rem;">No books found</p>';
+        return;
+      }
+
+      let html = '';
+      books.forEach(book => {
+        html += `
+          <a href="book.html?id=${book.id}" class="book-card" style="display:block;text-decoration:none;color:inherit;">
+            <img src="${book.cover_url}" alt="${book.title}" class="book-cover">
+            <span class="format-badge">${book.format}</span>
+            <span class="price-pill">${formatCurrency(book.price)}</span>
+            <div class="card-body">
+              <h3 class="book-title">${book.title}</h3>
+              <p class="book-author">${book.author}</p>
+              <div class="book-meta">
+                <span style="font-size:0.875rem;color:var(--text-muted);">${book.categories?.name || ''}</span>
+              </div>
+              <div class="book-actions" style="margin-top:1rem;">
+                <button onclick="addToCart('${book.id}');event.preventDefault();" class="btn btn-primary btn-sm" style="width:100%;">Add to Cart</button>
+              </div>
+            </div>
+          </a>
+        `;
+      });
+      container.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

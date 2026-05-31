@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - BookHive Admin</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Admin
+      </a>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h3>Categories Management</h3>
+        </div>
+        <div class="card-body">
+          <form id="categoryForm" style="margin-bottom: 2rem; display: flex; gap: 1rem; align-items: end;">
+            <div class="input-group" style="flex: 1;">
+              <label for="categoryName">Name</label>
+              <input type="text" id="categoryName" placeholder="Category name">
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label for="categorySlug">Slug</label>
+              <input type="text" id="categorySlug" placeholder="category-slug">
+            </div>
+            <div class="input-group" style="flex: 1;">
+              <label for="categoryIcon">Icon</label>
+              <input type="text" id="categoryIcon" placeholder="ti-book">
+            </div>
+            <button type="submit" class="btn btn-primary" style="height: fit-content; padding: 12px 24px;">Add</button>
+          </form>
+
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-sky);">
+                <th style="text-align: left; padding: 0.5rem;">Name</th>
+                <th style="text-align: left; padding: 0.5rem;">Slug</th>
+                <th style="text-align: left; padding: 0.5rem;">Icon</th>
+                <th style="text-align: left; padding: 0.5rem;">Visible</th>
+                <th style="text-align: left; padding: 0.5rem;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categoriesTable">
+              <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading categories...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      requireAdmin();
+      loadCategories();
+    });
+  </script>
+</body>
+</html>

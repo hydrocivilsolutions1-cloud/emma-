@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finances - BookHive Admin</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Admin
+      </a>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="dashboard-hero">
+    <div class="container">
+      <h1>Finances</h1>
+      <p style="opacity: 0.9;">Platform earnings and transactions</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="row" style="gap: 1rem; margin-bottom: 2rem;">
+        <div class="stat-pill">
+          <span class="number" id="totalRevenue">MK0</span>
+          <span class="label">Total Revenue</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="totalCommission">MK0</span>
+          <span class="label">Platform Commission</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="totalWithdrawals">MK0</span>
+          <span class="label">Paid Out</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Transaction History</h3>
+        </div>
+        <div class="card-body">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-sky);">
+                <th style="text-align: left; padding: 0.5rem;">Reference</th>
+                <th style="text-align: left; padding: 0.5rem;">Type</th>
+                <th style="text-align: left; padding: 0.5rem;">Amount</th>
+                <th style="text-align: left; padding: 0.5rem;">Commission</th>
+                <th style="text-align: left; padding: 0.5rem;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsTable">
+              <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading transactions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      requireAdmin();
+      loadFinances();
+    });
+  </script>
+</body>
+</html>

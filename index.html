@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHive - Where books find their homes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive
+      </a>
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link active">Home</a>
+        <a href="shop.html" class="navbar-link">Browse</a>
+        <a href="donate.html" class="navbar-link">Donate</a>
+      </div>
+      <div class="navbar-cta">
+        <a href="cart.html" class="btn btn-secondary">
+          <i class="ti ti-shopping-cart"></i> Cart (<span id="cartBadge">0</span>)
+        </a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Knowledge lives here</h1>
+      <p>Discover millions of books from local sellers. Support writers, save money, and build your library.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search books, authors, categories...">
+      </div>
+      <div class="hero-btns">
+        <a href="shop.html" class="btn btn-primary">Browse Books</a>
+        <a href="auth.html" class="btn btn-secondary">Sell Your Books</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-inner" id="statsContainer">
+        <div class="stat-pill">
+          <span class="number">0+</span>
+          <span class="label">Books</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number">0+</span>
+          <span class="label">Sellers</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number">0+</span>
+          <span class="label">Orders</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number">MK0</span>
+          <span class="label">Revenue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Books</h2>
+        <a href="shop.html" class="section-link">See all</a>
+      </div>
+      <div class="book-grid" id="featuredBooks">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sky">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Categories</h2>
+        <a href="shop.html" class="section-link">View all</a>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">New Arrivals</h2>
+        <a href="shop.html" class="section-link">See all</a>
+      </div>
+      <div class="book-grid" id="newArrivals">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Bestsellers</h2>
+        <a href="shop.html" class="section-link">See all</a>
+      </div>
+      <div class="book-grid" id="bestsellers">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: linear-gradient(135deg, #38bdf8, #0ea5e9);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" style="color:var(--white);">Support Local Writers</h2>
+        <a href="donate.html" class="section-link" style="color:var(--white);">Donate</a>
+      </div>
+      <div class="donor-wall" id="donorWall">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Recent Donations</h2>
+      </div>
+      <div class="donor-wall" id="donorWallHome">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <h4>BookHive</h4>
+          <p style="color:var(--text-muted);">Where books find their homes. Supporting local writers and readers across Malawi.</p>
+        </div>
+        <div class="col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Books</a></li>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="auth.html">Sell Books</a></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:kambirinyawellington@gmail.com">Email</a></li>
+            <li><a href="tel:+265887942211">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BookHive. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <i class="ti ti-home nav-icon"></i>
+      <span>Home</span>
+    </a>
+    <a href="shop.html" class="nav-item">
+      <i class="ti ti-book nav-icon"></i>
+      <span>Browse</span>
+    </a>
+    <a href="cart.html" class="nav-item">
+      <i class="ti ti-shopping-cart nav-icon"></i>
+      <span>Cart</span>
+    </a>
+    <a href="dashboard.html" class="nav-item">
+      <i class="ti ti-user nav-icon"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>

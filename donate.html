@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - BookHive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive
+      </a>
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link">Home</a>
+        <a href="shop.html" class="navbar-link">Browse</a>
+        <a href="donate.html" class="navbar-link active">Donate</a>
+      </div>
+      <div class="navbar-cta">
+        <a href="cart.html" class="btn btn-secondary">
+          <i class="ti ti-shopping-cart"></i> Cart (<span id="cartBadge">0</span>)
+        </a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Support Local Writers</h1>
+      <p>Your donation helps support local authors and the BookHive platform</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="row" style="gap: 2rem;">
+        <div class="col" style="flex: 1;">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="margin-bottom: 1.5rem;">Make a Donation</h3>
+              
+              <div class="input-group" style="margin-bottom: 1rem;">
+                <label for="donorName">Name (Optional)</label>
+                <input type="text" id="donorName" placeholder="Your name or leave blank for anonymous">
+              </div>
+
+              <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label>Suggested Amounts</label>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                  <button class="btn btn-secondary" onclick="setDonation(500)">MK 500</button>
+                  <button class="btn btn-secondary" onclick="setDonation(1000)">MK 1,000</button>
+                  <button class="btn btn-secondary" onclick="setDonation(2000)">MK 2,000</button>
+                  <button class="btn btn-secondary" onclick="setDonation(5000)">MK 5,000</button>
+                </div>
+              </div>
+
+              <div class="input-group" style="margin-bottom: 1rem;">
+                <label for="customAmount">Custom Amount (MK)</label>
+                <input type="number" id="customAmount" placeholder="Enter amount in Malawi Kwacha">
+              </div>
+
+              <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="donorMessage">Message (Optional)</label>
+                <textarea id="donorMessage" rows="3" placeholder="Your message of support..."></textarea>
+              </div>
+
+              <div class="checkbox-label" style="margin-bottom: 1.5rem;">
+                <input type="checkbox" id="anonymousDonation">
+                <label for="anonymousDonation">Donate anonymously</label>
+              </div>
+
+              <button class="btn btn-primary" style="width: 100%;" onclick="processDonation()">
+                Donate Now
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="flex: 0 0 300px; max-width: 300px;">
+          <div class="card">
+            <div class="card-body">
+              <h3 style="margin-bottom: 1rem;">Recent Donors</h3>
+              <div id="donorList">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <h4>BookHive</h4>
+          <p style="color:var(--text-muted);">Where books find their homes.</p>
+        </div>
+        <div class="col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Browse</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BookHive. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <i class="ti ti-home nav-icon"></i>
+      <span>Home</span>
+    </a>
+    <a href="shop.html" class="nav-item">
+      <i class="ti ti-book nav-icon"></i>
+      <span>Browse</span>
+    </a>
+    <a href="cart.html" class="nav-item">
+      <i class="ti ti-shopping-cart nav-icon"></i>
+      <span>Cart</span>
+    </a>
+    <a href="dashboard.html" class="nav-item">
+      <i class="ti ti-user nav-icon"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadDonors);
+
+    function setDonation(amount) {
+      document.getElementById('customAmount').value = amount;
+    }
+
+    async function processDonation() {
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const amount = parseFloat(document.getElementById('customAmount').value) || 0;
+      const name = document.getElementById('donorName').value || 'Anonymous';
+      const message = document.getElementById('donorMessage').value;
+      const anonymous = document.getElementById('anonymousDonation').checked;
+
+      if (amount <= 0) {
+        alert('Please enter a valid amount');
+        return;
+      }
+
+      const { data, error } = await client.from('donations').insert({
+        donor_name: anonymous ? null : name,
+        amount: amount,
+        message: message,
+        anonymous: anonymous
+      }).select().single();
+
+      if (error) {
+        alert('Donation failed: ' + error.message);
+        return;
+      }
+
+      initPayChangu();
+      const paychangu = new PayChangu({
+        publicKey: PAYCHANGU_KEY,
+        amount: amount,
+        transactionId: 'DONATION_' + data.id,
+        orderId: 'DONATION_' + data.id,
+        callbackUrl: DOMAIN + '/success.html',
+        returnUrl: DOMAIN + '/success.html',
+        successUrl: DOMAIN + '/success.html',
+        cancelUrl: DOMAIN + '/donate.html'
+      });
+
+      paychangu.checkout();
+    }
+
+    async function loadDonors() {
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const { data: donations } = await client.from('donations').select('*').order('created_at', { ascending: false }).limit(10);
+
+      const container = document.getElementById('donorList');
+      if (!container) return;
+
+      if (!donations || donations.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted);">No donations yet</p>';
+        return;
+      }
+
+      let html = '';
+      donations.forEach(d => {
+        const displayName = d.donor_name || 'Anonymous';
+        html += `
+          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: var(--soft-blue-grey); border-radius: 12px; margin-bottom: 0.5rem;">
+            <div style="width: 40px; height: 40px; background: var(--sky-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+              ${displayName[0].toUpperCase()}
+            </div>
+            <div>
+              <p style="font-weight: 600; margin: 0;">${displayName}</p>
+              <p style="color: var(--text-muted); margin: 0; font-size: 0.875rem;">Donated ${formatCurrency(d.amount)}</p>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

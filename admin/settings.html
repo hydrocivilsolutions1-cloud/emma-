@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - BookHive Admin</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Admin
+      </a>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="card" style="max-width: 600px;">
+        <div class="card-header">
+          <h3>Platform Settings</h3>
+        </div>
+        <div class="card-body">
+          <form id="settingsForm">
+            <div class="input-group" style="margin-bottom: 1rem;">
+              <label for="commissionPercent">Commission Percent (%)</label>
+              <input type="number" id="commissionPercent" placeholder="10">
+            </div>
+
+            <div class="input-group" style="margin-bottom: 1rem;">
+              <label for="platformName">Platform Name</label>
+              <input type="text" id="platformName" placeholder="BookHive">
+            </div>
+
+            <div class="input-group" style="margin-bottom: 1rem;">
+              <label for="adminWhatsapp">Admin WhatsApp</label>
+              <input type="text" id="adminWhatsapp" placeholder="+265887942211">
+            </div>
+
+            <div class="input-group" style="margin-bottom: 1rem;">
+              <label for="paychanguKey">PayChangu Public Key</label>
+              <input type="text" id="paychanguKey" placeholder="pub-live-...">
+            </div>
+
+            <div class="checkbox-label" style="margin-bottom: 1rem;">
+              <input type="checkbox" id="autoApproveBooks">
+              <label for="autoApproveBooks">Auto-approve books</label>
+            </div>
+
+            <div class="checkbox-label" style="margin-bottom: 1rem;">
+              <input type="checkbox" id="sellerRegistrationOpen">
+              <label for="sellerRegistrationOpen">Seller registration open</label>
+            </div>
+
+            <div class="checkbox-label" style="margin-bottom: 1rem;">
+              <input type="checkbox" id="donationsEnabled">
+              <label for="donationsEnabled">Donations enabled</label>
+            </div>
+
+            <div class="checkbox-label" style="margin-bottom: 2rem;">
+              <input type="checkbox" id="maintenanceMode">
+              <label for="maintenanceMode">Maintenance mode</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Save Settings</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      requireAdmin();
+      loadSettings();
+    });
+  </script>
+</body>
+</html>

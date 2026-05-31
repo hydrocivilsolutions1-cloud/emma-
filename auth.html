@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register - BookHive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive
+      </a>
+    </div>
+  </nav>
+
+  <section class="section" style="min-height: calc(100vh - 70px); display: flex; align-items: center; background: linear-gradient(135deg, #e0f2fe, #f0f9ff);">
+    <div class="container">
+      <div class="auth-form" style="max-width: 400px; margin: 0 auto; background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 6px 24px rgba(56, 189, 248, 0.16);">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="authTabLogin" onclick="switchToLogin()">Login</button>
+          <button class="auth-tab" id="authTabRegister" onclick="switchToRegister()">Register</button>
+        </div>
+
+        <h1 class="auth-heading">Login</h1>
+        <p class="auth-subtitle">Welcome back! Please enter your details.</p>
+
+        <form id="loginForm">
+          <div class="input-group" style="margin-bottom: 1rem;">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+          </div>
+
+          <div class="input-group" style="margin-bottom: 1.5rem;">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="Enter your password">
+              <button type="button" class="password-toggle" onclick="togglePassword(this)"><i class="ti ti-eye-off"></i></button>
+            </div>
+          </div>
+
+          <button type="button" id="loginBtn" class="btn btn-primary" style="width: 100%;" onclick="handleLogin()">Login</button>
+          <div id="loginError" class="message hidden" style="margin-top: 1rem;"></div>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <div class="input-group" style="margin-bottom: 1rem;">
+            <label for="registerName">Full Name</label>
+            <input type="text" id="registerName" placeholder="Enter your full name">
+          </div>
+
+          <div class="input-group" style="margin-bottom: 1rem;">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" placeholder="Enter your email">
+          </div>
+
+          <div class="input-group" style="margin-bottom: 1rem;">
+            <label for="registerPassword">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="registerPassword" placeholder="Create a password">
+              <button type="button" class="password-toggle" onclick="togglePassword(this)"><i class="ti ti-eye-off"></i></button>
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 1.5rem;">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Confirm your password">
+              <button type="button" class="password-toggle" onclick="togglePassword(this)"><i class="ti ti-eye-off"></i></button>
+            </div>
+          </div>
+
+          <div class="checkbox-label" style="margin-bottom: 1.5rem;">
+            <input type="checkbox" id="isSeller">
+            <label for="isSeller">Register as a seller</label>
+          </div>
+
+          <button type="button" id="registerBtn" class="btn btn-primary" style="width: 100%;" onclick="handleRegister()">Create Account</button>
+          <div id="registerError" class="message hidden" style="margin-top: 1rem;"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setupAuthForm();
+    });
+
+    function switchToLogin() {
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('loginForm').classList.remove('hidden');
+      document.getElementById('authTabLogin').classList.add('active');
+      document.getElementById('authTabRegister').classList.remove('active');
+      document.querySelector('.auth-heading').textContent = 'Login';
+      document.querySelector('.auth-subtitle').textContent = 'Welcome back! Please enter your details.';
+    }
+
+    function switchToRegister() {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.remove('hidden');
+      document.getElementById('authTabRegister').classList.add('active');
+      document.getElementById('authTabLogin').classList.remove('active');
+      document.querySelector('.auth-heading').textContent = 'Create Account';
+      document.querySelector('.auth-subtitle').textContent = 'Join BookHive today!';
+    }
+
+    function togglePassword(btn) {
+      const input = btn.previousElementSibling || btn.nextElementSibling;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = '<i class="ti ti-eye"></i>';
+      } else {
+        input.type = 'password';
+        btn.innerHTML = '<i class="ti ti-eye-off"></i>';
+      }
+    }
+  </script>
+</body>
+</html>

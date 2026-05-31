@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - BookHive</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Admin
+      </a>
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link active">Dashboard</a>
+        <a href="users.html" class="navbar-link">Users</a>
+        <a href="books.html" class="navbar-link">Books</a>
+        <a href="orders.html" class="navbar-link">Orders</a>
+        <a href="finances.html" class="navbar-link">Finances</a>
+        <a href="settings.html" class="navbar-link">Settings</a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="dashboard-hero">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p style="opacity: 0.9;">Manage the BookHive platform</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="row" style="gap: 1rem; margin-bottom: 2rem;">
+        <div class="stat-pill">
+          <span class="number" id="totalUsers">0</span>
+          <span class="label">Users</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="totalBooks">0</span>
+          <span class="label">Books</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="totalOrders">0</span>
+          <span class="label">Orders</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="totalRevenue">MK0</span>
+          <span class="label">Revenue</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col" style="flex: 1;">
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Orders</h3>
+            </div>
+            <div class="card-body">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="border-bottom: 1px solid var(--border-sky);">
+                    <th style="text-align: left; padding: 0.5rem;">Order ID</th>
+                    <th style="text-align: left; padding: 0.5rem;">Date</th>
+                    <th style="text-align: left; padding: 0.5rem;">Amount</th>
+                    <th style="text-align: left; padding: 0.5rem;">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrders">
+                  <tr><td colspan="4" style="text-align: center; padding: 2rem;">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="flex: 0 0 300px; max-width: 300px;">
+          <div class="card">
+            <div class="card-header">
+              <h3>Quick Actions</h3>
+            </div>
+            <div class="card-body">
+              <a href="books.html" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                <i class="ti ti-book"></i> Manage Books
+              </a>
+              <a href="users.html" class="btn btn-secondary" style="width: 100%; margin-bottom: 1rem;">
+                <i class="ti ti-users"></i> Manage Users
+              </a>
+              <a href="finances.html" class="btn btn-secondary" style="width: 100%;">
+                <i class="ti ti-chart-line"></i> View Finances
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <h4>BookHive Admin</h4>
+          <p style="color:var(--text-muted);">Platform management panel.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 BookHive. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <a href="../../index.html" class="nav-item">
+      <i class="ti ti-home nav-icon"></i>
+      <span>Home</span>
+    </a>
+    <a href="users.html" class="nav-item">
+      <i class="ti ti-users nav-icon"></i>
+      <span>Users</span>
+    </a>
+    <a href="books.html" class="nav-item">
+      <i class="ti ti-book nav-icon"></i>
+      <span>Books</span>
+    </a>
+    <a href="index.html" class="nav-item active">
+      <i class="ti ti-settings nav-icon"></i>
+      <span>Admin</span>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      requireAdmin();
+      initAdmin();
+      loadAdminDashboard();
+    });
+  </script>
+</body>
+</html>

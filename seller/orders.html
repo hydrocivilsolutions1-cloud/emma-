@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders - BookHive Seller</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Seller
+      </a>
+      <div class="navbar-nav">
+        <a href="dashboard.html" class="navbar-link">Dashboard</a>
+        <a href="listings.html" class="navbar-link">Listings</a>
+        <a href="orders.html" class="navbar-link active">Orders</a>
+        <a href="earnings.html" class="navbar-link">Earnings</a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h3>Orders</h3>
+        </div>
+        <div class="card-body">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-sky);">
+                <th style="text-align: left; padding: 0.5rem;">Order</th>
+                <th style="text-align: left; padding: 0.5rem;">Book</th>
+                <th style="text-align: left; padding: 0.5rem;">Buyer</th>
+                <th style="text-align: left; padding: 0.5rem;">Amount</th>
+                <th style="text-align: left; padding: 0.5rem;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable">
+              <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadOrders);
+
+    async function loadOrders() {
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const { data: { user } } = await client.auth.getUser();
+      if (!user) return;
+
+      const { data: orders } = await client.from('order_items')
+        .select('*, orders(id, buyer_id), books(title)')
+        .eq('seller_id', user.id);
+
+      const tbody = document.getElementById('ordersTable');
+      if (!orders || orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;">No orders yet</td></tr>';
+        return;
+      }
+
+      let html = '';
+      orders.forEach(item => {
+        html += `
+          <tr style="border-bottom: 1px solid var(--border-sky);">
+            <td style="padding: 0.75rem;">${item.orders?.id?.substring(0, 8) || 'N/A'}</td>
+            <td style="padding: 0.75rem;">${item.books?.title || 'Unknown'}</td>
+            <td style="padding: 0.75rem;">${item.orders?.buyer_id?.substring(0, 8) || 'N/A'}</td>
+            <td style="padding: 0.75rem;">MK ${item.price.toLocaleString()}</td>
+            <td style="padding: 0.75rem;">
+              <span style="background: var(--light-sky); padding: 4px 12px; border-radius: 50px; font-size: 0.875rem;">Pending</span>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

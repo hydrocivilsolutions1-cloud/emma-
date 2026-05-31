@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sellers - BookHive Admin</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Admin
+      </a>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h3>Sellers Management</h3>
+        </div>
+        <div class="card-body">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-sky);">
+                <th style="text-align: left; padding: 0.5rem;">Seller</th>
+                <th style="text-align: left; padding: 0.5rem;">Books</th>
+                <th style="text-align: left; padding: 0.5rem;">Sales</th>
+                <th style="text-align: left; padding: 0.5rem;">Earned</th>
+                <th style="text-align: left; padding: 0.5rem;">Verified</th>
+              </tr>
+            </thead>
+            <tbody id="sellersTable">
+              <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading sellers...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      requireAdmin();
+      loadSellers();
+    });
+  </script>
+</body>
+</html>

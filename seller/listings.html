@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Books - BookHive Seller</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Seller
+      </a>
+      <div class="navbar-nav">
+        <a href="dashboard.html" class="navbar-link">Dashboard</a>
+        <a href="listings.html" class="navbar-link active">Listings</a>
+        <a href="orders.html" class="navbar-link">Orders</a>
+        <a href="earnings.html" class="navbar-link">Earnings</a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h3>My Books</h3>
+        </div>
+        <div class="card-body">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-sky);">
+                <th style="text-align: left; padding: 0.5rem;">Book</th>
+                <th style="text-align: left; padding: 0.5rem;">Price</th>
+                <th style="text-align: left; padding: 0.5rem;">Status</th>
+                <th style="text-align: left; padding: 0.5rem;">Sales</th>
+                <th style="text-align: left; padding: 0.5rem;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTable">
+              <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading books...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadBooks);
+
+    async function loadBooks() {
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const { data: { user } } = await client.auth.getUser();
+      if (!user) return;
+
+      const { data: books } = await client.from('books').select('*').eq('seller_id', user.id);
+      const tbody = document.getElementById('booksTable');
+      if (!books || books.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem;">No books yet</td></tr>';
+        return;
+      }
+
+      let html = '';
+      books.forEach(book => {
+        html += `
+          <tr style="border-bottom: 1px solid var(--border-sky);">
+            <td style="padding: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="${book.cover_url}" alt="${book.title}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                <div>
+                  <p style="font-weight: 600; margin: 0;">${book.title}</p>
+                  <p style="color: var(--text-muted); margin: 0; font-size: 0.875rem;">${book.author}</p>
+                </div>
+              </div>
+            </td>
+            <td style="padding: 0.75rem;">MK ${book.price.toLocaleString()}</td>
+            <td style="padding: 0.75rem;">
+              <span style="background: ${book.status === 'approved' ? '#dcfce7' : book.status === 'rejected' ? '#fee2e2' : '#fef3c7'}; padding: 4px 12px; border-radius: 50px; font-size: 0.875rem;">
+                ${book.status}
+              </span>
+            </td>
+            <td style="padding: 0.75rem;">${book.total_sales}</td>
+            <td style="padding: 0.75rem;">
+              <button onclick="editBook('${book.id}')" class="btn btn-ghost btn-sm">Edit</button>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function editBook(id) {
+      alert('Edit functionality - Book ID: ' + id);
+    }
+  </script>
+</body>
+</html>

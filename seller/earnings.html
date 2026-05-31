@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnings - BookHive Seller</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/dist/tabler-icons.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="navbar-brand">
+        <span class="logo-icon"><i class="ti ti-book"></i></span>
+        BookHive Seller
+      </a>
+      <div class="navbar-nav">
+        <a href="dashboard.html" class="navbar-link">Dashboard</a>
+        <a href="listings.html" class="navbar-link">Listings</a>
+        <a href="orders.html" class="navbar-link">Orders</a>
+        <a href="earnings.html" class="navbar-link active">Earnings</a>
+      </div>
+      <button id="navToggle" class="navbar-toggler"><i class="ti ti-menu"></i></button>
+    </div>
+  </nav>
+
+  <section class="dashboard-hero">
+    <div class="container">
+      <h1>Earnings Dashboard</h1>
+      <p style="opacity: 0.9;">Track your income and withdrawals</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 2rem 0;">
+    <div class="container">
+      <div class="row" style="gap: 1rem; margin-bottom: 2rem;">
+        <div class="stat-pill">
+          <span class="number" id="totalEarned">MK0</span>
+          <span class="label">Total Earned</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="pendingWithdrawal">MK0</span>
+          <span class="label">Pending</span>
+        </div>
+        <div class="stat-pill">
+          <span class="number" id="completedWithdrawal">MK0</span>
+          <span class="label">Paid Out</span>
+        </div>
+      </div>
+
+      <div class="row" style="gap: 2rem;">
+        <div class="col" style="flex: 1;">
+          <div class="card">
+            <div class="card-header">
+              <h3>Transaction History</h3>
+            </div>
+            <div class="card-body">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="border-bottom: 1px solid var(--border-sky);">
+                    <th style="text-align: left; padding: 0.5rem;">Date</th>
+                    <th style="text-align: left; padding: 0.5rem;">Type</th>
+                    <th style="text-align: left; padding: 0.5rem;">Amount</th>
+                    <th style="text-align: left; padding: 0.5rem;">Commission</th>
+                    <th style="text-align: left; padding: 0.5rem;">Net</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionsTable">
+                  <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading transactions...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="flex: 0 0 300px; max-width: 300px;">
+          <div class="card">
+            <div class="card-header">
+              <h3>Request Withdrawal</h3>
+            </div>
+            <div class="card-body">
+              <div class="input-group" style="margin-bottom: 1rem;">
+                <label for="withdrawAmount">Amount (MK)</label>
+                <input type="number" id="withdrawAmount" placeholder="Enter amount">
+              </div>
+              <button class="btn btn-primary" style="width: 100%;" onclick="requestWithdrawal()">
+                Request Withdrawal
+              </button>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">
+                Minimum withdrawal: MK 1,000
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', loadEarnings);
+
+    async function loadEarnings() {
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const { data: { user } } = await client.auth.getUser();
+      if (!user) return;
+
+      const { data: transactions } = await client.from('transactions')
+        .select('*').eq('user_id', user.id).eq('type', 'purchase');
+
+      const total = transactions?.reduce((sum, t) => sum + (t.amount || 0), 0) || 0;
+      const commission = total * 0.1;
+      const net = total - commission;
+
+      document.getElementById('totalEarned').textContent = 'MK ' + net.toLocaleString();
+      document.getElementById('pendingWithdrawal').textContent = 'MK ' + net.toLocaleString();
+    }
+
+    async function requestWithdrawal() {
+      const amount = parseFloat(document.getElementById('withdrawAmount').value);
+      if (!amount || amount < 1000) {
+        alert('Minimum withdrawal is MK 1,000');
+        return;
+      }
+
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const { data: { user } } = await client.auth.getUser();
+
+      await client.from('withdrawals').insert({
+        seller_id: user.id,
+        amount: amount
+      });
+
+      alert('Withdrawal request submitted!');
+      document.getElementById('withdrawAmount').value = '';
+    }
+  </script>
+</body>
+</html>
